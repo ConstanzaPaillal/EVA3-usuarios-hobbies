@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./css/brite.css">
+    <link rel="stylesheet" href="./css/estilos.css">
+    <link rel="shortcut icon" href="./assets/images/among_us_player_red_icon_156942.png" type="image/x-icon">
+    <link href="https://cdn.datatables.net/v/dt/dt-2.3.8/datatables.min.css" rel="stylesheet"
+        integrity="sha384-1BvCnyKidMPIGQGjvMn+w+90hHBhYJtF+R7os4NX2Abe7tSxWQadHRTSH5qb559A" crossorigin="anonymous">
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <!-- <script src="./scripts/jQuery v4.0.0.js"></script> -->
+    <script src="https://cdn.datatables.net/v/dt/dt-2.3.8/datatables.min.js"
+        integrity="sha384-kjkli48Tmhwhaghq0IIRm8gFmMdnihfu1ywAOyyGWYMsoZZi/6AX2fWzpsqahoFw"
+        crossorigin="anonymous"></script>
+    <script src="./scripts/hobby.js"></script>
+
+    <title>Formulario Registro Hobby</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="light">
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="./inicio.html" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a href="./formulario.html" class="nav-link">Formulario de Registro</a></li>
+                <li class="nav-item"><a href="./hobbies.html" class="nav-link">Hobbies</a></li>
+                <li class="nav-item"><a href="./registroHobby.html" class="nav-link">Registrar Hobby</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container principal">
+        <form id="registroHobby">
+            <p class="h3">Formulario de Registro de Hobby</p>
+            <br>
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <label for="selectUsuario" class="form-label">Usuario:</label>
+                        <select name="usuario" id="selectUsuario" class="form-select" onchange="validarCampo(this)">
+                            <option value="" selected>Seleccione un usuario</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label for="inputNombre" class="form-label">Nombre del Hobby:</label>
+                        <input type="text" name="nombre" id="inputNombre" class="form-control"
+                            onchange="validarCampo(this)">
+                    </div>
+                </div>
+                <br>
+
+                <div class="row">
+                    <div class="col">
+                        <label for="inputCategoria" class="form-label">Categoría:</label>
+                        <input type="text" name="categoria" id="inputCategoria" class="form-control"
+                            onchange="validarCampo(this)">
+                    </div>
+                    <div class="col">
+                        <label for="selectFrecuencia" class="form-label">Frecuencia:</label>
+                        <select name="frecuencia" id="selectFrecuencia" class="form-select"
+                            onchange="validarCampo(this)">
+                            <option value="" selected>Seleccione una frecuencia</option>
+                            <option value="Diaria">Diaria</option>
+                            <option value="Semanal">Semanal</option>
+                            <option value="Mensual">Mensual</option>
+                            <option value="Ocasional">Ocasional</option>
+                        </select>
+                    </div>
+                </div>
+                <br>
+
+                <div class="row">
+                    <div class="col">
+                        <label for="selectNivel" class="form-label">Nivel:</label>
+                        <select name="nivel" id="selectNivel" class="form-select" onchange="validarCampo(this)">
+                            <option value="" selected>Seleccione un nivel</option>
+                            <option value="Principiante">Principiante</option>
+                            <option value="Intermedio">Intermedio</option>
+                            <option value="Avanzado">Avanzado</option>
+                            <option value="Experto">Experto</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label for="inputAniosExperiencia" class="form-label">Años de Experiencia:</label>
+                        <input type="number" min="0" name="aniosExperiencia" id="inputAniosExperiencia"
+                            class="form-control" onchange="validarCampo(this)">
+                    </div>
+                </div>
+                <br>
+
+                <div class="row">
+                    <div class="col">
+                        <label for="inputLugar" class="form-label">Lugar:</label>
+                        <input type="text" name="lugar" id="inputLugar" class="form-control"
+                            onchange="validarCampo(this)">
+                    </div>
+                    <div class="col">
+                        <label for="inputCostoMensual" class="form-label">Costo Mensual:</label>
+                        <input type="number" min="0" name="costoMensual" id="inputCostoMensual" class="form-control"
+                            onchange="validarCampo(this)">
+                    </div>
+                </div>
+                <br>
+
+                <div class="row">
+                    <div class="col">
+                        <label for="inputDescripcion" class="form-label">Descripción:</label>
+                        <textarea name="descripcion" id="inputDescripcion" class="form-control" rows="3"
+                            onchange="validarCampo(this)"></textarea>
+                    </div>
+                    <div class="col">
+                        <label for="selectActivo" class="form-label">¿Hobby Activo?</label>
+                        <select name="activo" id="selectActivo" class="form-select">
+                            <option value="true" selected>Sí</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                </div>
+                <br>
+
+                <div class="row">
+                    <div class="col d-flex justify-content-end">
+                        <input type="reset" class="btn btn-secondary me-2" value="Cancelar">
+                        <button type="button" class="btn btn-primary" value="Enviar"
+                            onclick="validarFormularioHobby()">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
